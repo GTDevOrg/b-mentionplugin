@@ -17,6 +17,11 @@ public class Extras {
         .register(
             "commands.error.cmd_mention.user_not_found",
             "Sorry, I could not find the mentioned user.");
+    // Recovered from the live jar (2026-12-16): the text for the per-mode permission check.
+    Emulator.getTexts()
+        .register(
+            "commands.error.cmd_mention.no_permission",
+            "You do not have permission to use @%var%.");
     Emulator.getTexts()
         .register(
             "commands.error.cmd_mention.users_not_found",
