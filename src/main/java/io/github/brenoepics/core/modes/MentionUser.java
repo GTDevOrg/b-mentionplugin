@@ -101,21 +101,21 @@ public class MentionUser implements IMention {
 
     message = getReplacedMessage(sender, message);
     THashMap<String, String> alert = bubbleAlert(sender, message, getLook(sender), canFollow());
-    sendMention(habbo, alert);
+    sendMention(sender, habbo, alert);
 
     return true;
   }
 
-  private static void sendMention(Habbo habbo, THashMap<String, String> alert) {
+  private static void sendMention(Habbo sender, Habbo habbo, THashMap<String, String> alert) {
     switch (Variables.MENTION_MODE) {
       case 1:
-        sendMentionBubble(habbo, alert);
+        sendMentionBubble(sender, habbo, alert);
         break;
       case 2:
         sendMentionWhisper(habbo, alert);
         break;
       case 3:
-        sendMentionBubble(habbo, alert);
+        sendMentionBubble(sender, habbo, alert);
         sendMentionWhisper(habbo, alert);
         break;
     }
@@ -125,8 +125,29 @@ public class MentionUser implements IMention {
     habbo.whisper(alert.get("message"), RoomChatMessageBubbles.ALERT);
   }
 
-  private static void sendMentionBubble(Habbo habbo, THashMap<String, String> alert) {
-    habbo.getClient().sendResponse(new BubbleAlertComposer("mention", alert));
+  private static void sendMentionBubble(
+      Habbo sender, Habbo habbo, THashMap<String, String> alert) {
+    // Only reachable from room chat (UserEvents.onUserTalkEvent); private messages never get here.
+    THashMap<String, String> bubble =
+        withSound(
+            alert,
+            sender.getHabboInfo().getId(),
+            habbo.getHabboInfo().getId(),
+            Emulator.getConfig().getValue(Variables.SOUND_KEY, ""));
+    habbo.getClient().sendResponse(new BubbleAlertComposer("mention", bubble));
+  }
+
+  /**
+   * Returns a copy of the alert with the mention sound added. The sound is left out when it is
+   * blank or when the sender mentions themselves.
+   */
+  static THashMap<String, String> withSound(
+      THashMap<String, String> alert, int senderId, int receiverId, String sound) {
+    THashMap<String, String> copy = new THashMap<>(alert);
+    if (sound != null && !sound.trim().isEmpty() && senderId != receiverId) {
+      copy.put("sound", sound.trim());
+    }
+    return copy;
   }
 
   private static boolean canFollow() {

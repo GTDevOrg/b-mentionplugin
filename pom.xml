@@ -53,6 +53,12 @@
     </repositories>
     <dependencies>
         <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.2</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
             <groupId>com.github.brenoepics</groupId>
 			<artifactId>morningstar</artifactId>
             <version>3-5-0</version>

@@ -78,6 +78,7 @@ public class Extras {
     Emulator.getConfig().register("commands.cmd_mention_max", "5");
     Emulator.getConfig().register("mentionplugin.sanitize", "1");
     Emulator.getConfig().register("mentionplugin.mode_user", "1");
+    Emulator.getConfig().register("mentionplugin.sound", "");
     Emulator.getConfig().register("mentionplugin.mode_everyone", "1");
     Emulator.getConfig().register("mentionplugin.mode_friends", "1");
     Emulator.getConfig().register("mentionplugin.mode_room", "1");
